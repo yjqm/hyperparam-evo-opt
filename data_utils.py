@@ -32,8 +32,6 @@ def DF(params):
             ("svm", SVC(C=float(C), gamma=float(gamma), kernel="rbf")),
         ]
     )
-    cv = StratifiedKFold(
-        n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE
-    )
+    cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE)
     scores = cross_val_score(pipe, x_train, y_train, cv=cv, scoring="accuracy")
     return float(scores.mean())
